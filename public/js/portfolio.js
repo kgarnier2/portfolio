@@ -1,0 +1,3 @@
+const PortfolioAPI={base:'/api/index.php',async get(resource){const res=await fetch(`${this.base}?resource=${resource}`);const data=await res.json();if(!res.ok)throw new Error(data.error??'Erreur API');return data;}};
+async function refreshTheme(){try{const t=await PortfolioAPI.get('theme');const root=document.documentElement;if(t.accent1)root.style.setProperty('--accent',t.accent1);if(t.accent2)root.style.setProperty('--accent2',t.accent2);document.body.classList.toggle('grain',!!t.grain);}catch(e){}}
+window.addEventListener('message',e=>{if(e.data?.type==='portfolio:refresh'){if(e.data.section==='theme')refreshTheme();}});

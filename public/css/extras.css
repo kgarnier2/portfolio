@@ -1,0 +1,156 @@
+/**
+ * public/css/extras.css
+ * Mode clair/sombre, curseur personnalisé, barre progression, bouton haut, compteurs
+ */
+
+/* ── Barre de progression de lecture ────────────────────────── */
+#read-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent2), var(--accent));
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* ── Bouton retour en haut ───────────────────────────────────── */
+#back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s, transform 0.3s, border-color 0.2s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+/* ── Curseurs personnalisés ──────────────────────────────────── */
+
+/* Croix */
+body.cursor-cross * { cursor: crosshair !important; }
+
+/* Point */
+body.cursor-dot {
+  cursor: none !important;
+}
+body.cursor-dot * { cursor: none !important; }
+
+#custom-cursor {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+
+body.cursor-dot #custom-cursor {
+  display: block;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+body.cursor-dot #custom-cursor-ring {
+  display: block;
+  width: 36px; height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: transform 0.12s ease, width 0.2s, height 0.2s;
+}
+
+#custom-cursor-ring {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+}
+
+/* Anneau */
+body.cursor-ring { cursor: none !important; }
+body.cursor-ring * { cursor: none !important; }
+
+body.cursor-ring #custom-cursor {
+  display: block;
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+body.cursor-ring #custom-cursor-ring {
+  display: block;
+  width: 30px; height: 30px;
+  border: 2px solid var(--accent2);
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+/* ── Mode clair ──────────────────────────────────────────────── */
+body.light-mode {
+  --bg:       #f4f4f8;
+  --surface:  #ffffff;
+  --surface2: #ebebf0;
+  --surface3: #dcdce4;
+  --text:     #1a1a2e;
+  --muted:    #6b6b85;
+  --border:   rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .nav {
+  background: rgba(244, 244, 248, 0.92);
+}
+
+body.light-mode .hero-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,229,255,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 10% 80%, rgba(124,58,237,0.06) 0%, transparent 60%);
+}
+
+body.light-mode .hero-grid {
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+}
+
+/* Toggle mode clair/sombre dans la navbar */
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover { border-color: var(--accent); }
+
+/* ── Compteurs animés ────────────────────────────────────────── */
+.stat-val[data-count] {
+  display: inline-block;
+  min-width: 2rem;
+}
